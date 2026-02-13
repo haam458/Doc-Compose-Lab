@@ -33,6 +33,10 @@ services:
     networks:
       - backend
       - frontend
+    volumes:
+      - ./api:/app
+      - /app/node_modules
+    command: npm run dev
     restart: unless-stopped
 
   # React Frontend
@@ -61,6 +65,13 @@ services:
       - backend
     restart: unless-stopped
 
+ # Redis cache
+  redis:
+    image: redis:alpine
+    container_name: todo_redis
+    networks:
+      - backend
+    restart: unless-stopped
 networks:
   backend:
     driver: bridge
@@ -70,12 +81,3 @@ networks:
 volumes:
   postgres_data:
     driver: local
-services:
-  # ... existing services ...
-  
-  redis:
-    image: redis:alpine
-    container_name: todo_redis
-    networks:
-      - backend
-    restart: unless-stopped
