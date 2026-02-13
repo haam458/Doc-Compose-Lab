@@ -2,6 +2,7 @@ cat > README.md << 'EOF'
 # Docker Compose Labor: Multi-container rakendus
 
 **Autor:** Hedy
+
 **Kuupäev:** 2026-02-13
 
 ## Eesmärk
@@ -11,4 +12,4 @@ cat > README.md << 'EOF'
 - Konteinerite ühendamine võrkude kaudu
 - Kasutades andmete säilitamiseks Docker volume'id.
 - Debugida Docker Compose projekte
-'EOF'
+EOF
